@@ -32,4 +32,7 @@ public class UserService {
         return userRepository.findByEmail(email)
                 .orElseThrow(() -> new IllegalArgumentException("Пользователь не найден: " + email));
     }
+    public User getCurrent(org.springframework.security.core.Authentication auth) {
+        return findByEmail(auth.getName());
+    }
 }
