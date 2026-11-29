@@ -26,6 +26,13 @@ public class SubscriptionService {
 
     @Transactional
     public Subscription subscribe(User user, Long planId) {
+        subscriptionRepository.findAllByUserOrderByCreatedAtDesc(user)
+                .stream()
+                .filter(Subscription::isActiveNow)
+                .forEach(s -> {
+                    s.setStatus(Subscription.Status.CANCELLED);
+                    subscriptionRepository.save(s);
+                });
         SubscriptionPlan plan = planRepository.findById(planId)
                 .orElseThrow(() -> new IllegalArgumentException("План не найден"));
 
@@ -67,5 +74,21 @@ public class SubscriptionService {
 
     public List<Subscription> history(User user) {
         return subscriptionRepository.findAllByUserOrderByCreatedAtDesc(user);
+    }
+
+    @Transactional
+    public void cancel(User user, Long subscriptionId) {
+        Subscription sub = subscriptionRepository.findById(subscriptionId)
+                .orElseThrow(() -> new IllegalArgumentException("Подписка не найдена"));
+
+        if (!sub.getUser().getId().equals(user.getId())) {
+            throw new IllegalArgumentException("Нельзя отменить чужую подписку");
+        }
+        if (sub.getStatus() != Subscription.Status.ACTIVE || !sub.isActiveNow()) {
+            throw new IllegalStateException("Активная подписка не найдена");
+        }
+
+        sub.setStatus(Subscription.Status.CANCELLED);
+        subscriptionRepository.save(sub);
     }
 }

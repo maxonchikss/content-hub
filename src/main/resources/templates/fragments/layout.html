@@ -47,7 +47,7 @@
 
 <footer th:fragment="footer" class="text-center text-muted py-4 mt-5 border-top">
     <div class="container">
-        <small>© 2025 ContentHub — сервис подписки на фитнес-курсы. Курсовая работа МИРЭА.</small>
+        <small>© <span th:text="${T(java.time.Year).now().getValue()}"></span> ContentHub — сервис подписки на фитнес-курсы. Курсовая работа МИРЭА.</small>
     </div>
 </footer>
 

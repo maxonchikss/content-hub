@@ -22,7 +22,7 @@
     <h2 class="mt-5 mb-3">Модули курса</h2>
     <div class="list-group">
         <div th:each="m : ${modules}" class="list-group-item d-flex justify-content-between align-items-center"
-             th:classappend="${!accessMap[m.id]} ? 'module-locked'">
+             th:classappend="${!accessMap[m.id] ? 'module-locked' : ''}">
             <div>
                 <span class="me-2">
                     <span th:if="${m.contentType.name() == 'VIDEO'}">📹</span>

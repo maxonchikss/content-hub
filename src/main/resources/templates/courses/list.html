@@ -9,10 +9,10 @@
 
     <div class="mb-4">
         <a class="btn btn-outline-secondary me-2" th:href="@{/courses}"
-           th:classappend="${selectedGoal == null ? 'active'}">Все</a>
+           th:classappend="${selectedGoal == null ? 'active' : ''}">Все</a>
         <a th:each="g : ${goals}" class="btn btn-outline-secondary me-2"
            th:href="@{/courses(goal=${g})}"
-           th:classappend="${selectedGoal == g ? 'active'}"
+           th:classappend="${selectedGoal == g ? 'active' : ''}"
            th:text="${g.name() == 'MUSCLE_GAIN' ? 'Набор массы' :
                      (g.name() == 'FAT_LOSS' ? 'Жиросжигание' : 'Общее оздоровление')}">
             Цель

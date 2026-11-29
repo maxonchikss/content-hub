@@ -42,10 +42,20 @@
                             —
                             <span th:text="${#temporals.format(activeSubscription.endDate, 'dd.MM.yyyy')}"></span>
                         </p>
-                        <p class="mb-0 text-muted">
+                        <p class="mb-2 text-muted">
                             Осталось дней:
                             <strong th:text="${T(java.time.temporal.ChronoUnit).DAYS.between(T(java.time.LocalDate).now(), activeSubscription.endDate)}"></strong>
                         </p>
+
+                        <a th:href="@{/plans}" class="btn btn-outline-primary btn-sm">Сменить тариф</a>
+
+                        <form th:action="@{/profile/subscriptions/{id}/cancel(id=${activeSubscription.id})}"
+                              method="post" class="d-inline"
+                              onsubmit="return confirm('Отменить подписку? Доступ к материалам будет закрыт сразу.');">
+                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                Отменить подписку
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -101,13 +111,24 @@
 
     <h3 class="mt-5 mb-3" th:if="${!#lists.isEmpty(consultations)}">Заявки на консультацию</h3>
     <ul class="list-group" th:if="${!#lists.isEmpty(consultations)}">
-        <li th:each="c : ${consultations}" class="list-group-item">
-            <div class="d-flex justify-content-between">
-                <span th:text="${c.message}"></span>
-                <span class="badge bg-info" th:text="${c.status.name()}"></span>
+        <li th:each="c : ${consultations}"
+            class="list-group-item d-flex justify-content-between align-items-start">
+            <div class="flex-grow-1 me-3">
+                <div class="d-flex justify-content-between">
+                    <span th:text="${c.message}"></span>
+                    <span class="badge bg-info ms-2" th:text="${c.status.name()}"></span>
+                </div>
+                <small class="text-muted"
+                       th:text="${#temporals.format(c.createdAt, 'dd.MM.yyyy HH:mm')}"></small>
             </div>
-            <small class="text-muted"
-                   th:text="${#temporals.format(c.createdAt, 'dd.MM.yyyy HH:mm')}"></small>
+            <form th:action="@{/profile/consultations/{id}/delete(id=${c.id})}"
+                  method="post"
+                  onsubmit="return confirm('Удалить заявку?');">
+                <button type="submit"
+                        class="btn btn-sm btn-outline-danger"
+                        title="Удалить заявку"
+                        aria-label="Удалить заявку">✕</button>
+            </form>
         </li>
     </ul>
 </div>

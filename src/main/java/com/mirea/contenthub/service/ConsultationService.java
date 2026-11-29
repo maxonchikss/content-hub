@@ -33,4 +33,14 @@ public class ConsultationService {
     public List<ConsultationRequest> history(User user) {
         return repository.findAllByUserOrderByCreatedAtDesc(user);
     }
+    @Transactional
+    public void delete(User user, Long consultationId) {
+        ConsultationRequest cr = repository.findById(consultationId)
+                .orElseThrow(() -> new IllegalArgumentException("Заявка не найдена"));
+
+        if (!cr.getUser().getId().equals(user.getId())) {
+            throw new IllegalArgumentException("Нельзя удалить чужую заявку");
+        }
+        repository.delete(cr);
+    }
 }

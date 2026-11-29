@@ -50,7 +50,6 @@ buildNumber.properties
 *.iws
 *.ipr
 out/
-
 # Eclipse
 .classpath
 .project

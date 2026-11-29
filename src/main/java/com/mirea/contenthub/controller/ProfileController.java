@@ -54,4 +54,30 @@ public class ProfileController {
         }
         return "redirect:/profile";
     }
+    @PostMapping("/profile/subscriptions/{id}/cancel")
+    public String cancelSubscription(@PathVariable Long id,
+                                     Authentication auth,
+                                     RedirectAttributes ra) {
+        User user = userService.getCurrent(auth);
+        try {
+            subscriptionService.cancel(user, id);
+            ra.addFlashAttribute("message", "Подписка отменена");
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            ra.addFlashAttribute("error", e.getMessage());
+        }
+        return "redirect:/profile";
+    }
+    @PostMapping("/profile/consultations/{id}/delete")
+    public String deleteConsultation(@PathVariable Long id,
+                                     Authentication auth,
+                                     RedirectAttributes ra) {
+        User user = userService.getCurrent(auth);
+        try {
+            consultationService.delete(user, id);
+            ra.addFlashAttribute("message", "Заявка удалена");
+        } catch (IllegalArgumentException e) {
+            ra.addFlashAttribute("error", e.getMessage());
+        }
+        return "redirect:/profile";
+    }
 }
