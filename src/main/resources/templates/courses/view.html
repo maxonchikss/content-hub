@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head th:replace="~{fragments/layout :: head(${course.title})}"></head>
+<body class="bg-light">
+<div th:replace="~{fragments/layout :: nav}"></div>
+
+<div class="container mt-5">
+    <a th:href="@{/courses}" class="text-decoration-none">← К каталогу</a>
+
+    <h1 class="mt-3" th:text="${course.title}">Курс</h1>
+    <p class="lead text-muted" th:text="${course.description}">Описание</p>
+
+    <p>
+        <span th:switch="${course.goal.name()}">
+            <span th:case="'MUSCLE_GAIN'" class="badge bg-success">Набор массы</span>
+            <span th:case="'FAT_LOSS'" class="badge bg-warning text-dark">Жиросжигание</span>
+            <span th:case="'GENERAL'" class="badge bg-info">Общее</span>
+        </span>
+        <span class="ms-2 text-muted">Ваш уровень доступа: <strong th:text="${activeTier}">0</strong></span>
+    </p>
+
+    <h2 class="mt-5 mb-3">Модули курса</h2>
+    <div class="list-group">
+        <div th:each="m : ${modules}" class="list-group-item d-flex justify-content-between align-items-center"
+             th:classappend="${!accessMap[m.id]} ? 'module-locked'">
+            <div>
+                <span class="me-2">
+                    <span th:if="${m.contentType.name() == 'VIDEO'}">📹</span>
+                    <span th:if="${m.contentType.name() == 'TEXT'}">📝</span>
+                    <span th:if="${m.contentType.name() == 'PDF'}">📄</span>
+                </span>
+                <strong th:text="${m.title}">Название модуля</strong>
+                <div class="text-muted small" th:text="${m.description}">Описание</div>
+            </div>
+            <div>
+                <span th:if="${m.requiredTier == 0}" class="badge bg-success me-2">Бесплатно</span>
+                <span th:if="${m.requiredTier == 1}" class="badge bg-primary me-2">Basic</span>
+                <span th:if="${m.requiredTier == 2}" class="badge bg-warning text-dark me-2">Standard</span>
+                <span th:if="${m.requiredTier == 3}" class="badge bg-danger me-2">Premium</span>
+
+                <a th:if="${accessMap[m.id]}" class="btn btn-sm btn-primary"
+                   th:href="@{/courses/{c}/modules/{m}(c=${course.id}, m=${m.id})}">
+                    Открыть
+                </a>
+                <span th:unless="${accessMap[m.id]}" class="text-muted">🔒</span>
+            </div>
+        </div>
+    </div>
+
+    <p class="mt-4" th:if="${activeTier < 3}">
+        Для доступа ко всем модулям оформите тариф выше. <a th:href="@{/plans}">Перейти к тарифам</a>
+    </p>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

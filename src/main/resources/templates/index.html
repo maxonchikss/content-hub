@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head th:replace="~{fragments/layout :: head('Главная')}"></head>
+<body class="bg-light">
+<div th:replace="~{fragments/layout :: nav}"></div>
+
+<div class="container mt-5">
+    <div class="p-5 mb-4 bg-primary text-white rounded-3 shadow">
+        <h1 class="display-5 fw-bold">ContentHub</h1>
+        <p class="fs-4">Фитнес-курсы по набору массы и жиросжиганию с подпиской от самостоятельного изучения до персонального ведения</p>
+        <a class="btn btn-light btn-lg" th:href="@{/courses}">Смотреть курсы</a>
+        <a class="btn btn-outline-light btn-lg ms-2" th:href="@{/plans}">Тарифы</a>
+    </div>
+
+    <h2 class="mb-4">Три уровня подписки</h2>
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card h-100 tier-basic">
+                <div class="card-body">
+                    <h5 class="card-title">🥗 Самостоятельный</h5>
+                    <p class="card-text">Доступ к видео и текстовым материалам курсов. Изучайте в своём темпе.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 tier-standard">
+                <div class="card-body">
+                    <h5 class="card-title">⚡ Продвинутый</h5>
+                    <p class="card-text">Всё из «Самостоятельного» + готовые планы тренировок и питания.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 tier-premium">
+                <div class="card-body">
+                    <h5 class="card-title">🏆 Персональный</h5>
+                    <p class="card-text">Всё из «Продвинутого» + личное ведение специалистом и обратная связь.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

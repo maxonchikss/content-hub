@@ -1,0 +1,31 @@
+body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    transition: transform 0.15s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.navbar-brand {
+    letter-spacing: 0.5px;
+}
+
+.course-thumb {
+    height: 160px;
+    object-fit: cover;
+    background: linear-gradient(135deg, #0d6efd, #6610f2);
+}
+
+.module-locked {
+    opacity: 0.65;
+}
+
+.tier-basic    { border-left: 4px solid #0d6efd; }
+.tier-standard { border-left: 4px solid #fd7e14; }
+.tier-premium  { border-left: 4px solid #198754; }

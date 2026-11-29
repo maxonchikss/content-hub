@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head th:replace="~{fragments/layout :: head('Модули курса')}"></head>
+<body class="bg-light">
+<div th:replace="~{fragments/layout :: nav}"></div>
+
+<div class="container mt-5">
+    <a th:href="@{/admin/courses}" class="text-decoration-none">← К курсам</a>
+    <h1 class="mt-2 mb-4" th:text="'Модули курса: ' + ${course.title}"></h1>
+
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Название</th>
+            <th>Тип</th>
+            <th>Уровень</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="m : ${modules}">
+            <td th:text="${m.orderIndex}"></td>
+            <td th:text="${m.title}"></td>
+            <td th:text="${m.contentType.name()}"></td>
+            <td th:text="${m.requiredTier}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h3 class="mt-5 mb-3">Добавить модуль</h3>
+    <form th:action="@{/admin/courses/{id}/modules(id=${course.id})}" method="post" class="card p-4">
+        <div class="row g-3">
+            <div class="col-md-8">
+                <label class="form-label">Название</label>
+                <input type="text" name="title" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Порядковый номер</label>
+                <input type="number" name="orderIndex" class="form-control" value="1" required>
+            </div>
+            <div class="col-12">
+                <label class="form-label">Описание</label>
+                <textarea name="description" class="form-control" rows="2"></textarea>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Тип контента</label>
+                <select name="contentType" class="form-select">
+                    <option th:each="t : ${contentTypes}" th:value="${t}" th:text="${t.name()}"></option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">URL</label>
+                <input type="url" name="contentUrl" class="form-control">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Мин. уровень (0–3)</label>
+                <input type="number" name="requiredTier" class="form-control" min="0" max="3" value="0" required>
+            </div>
+        </div>
+        <button class="btn btn-primary mt-3">Добавить модуль</button>
+    </form>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

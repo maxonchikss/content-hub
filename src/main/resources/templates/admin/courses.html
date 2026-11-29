@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head th:replace="~{fragments/layout :: head('Управление курсами')}"></head>
+<body class="bg-light">
+<div th:replace="~{fragments/layout :: nav}"></div>
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Управление курсами</h1>
+        <a class="btn btn-success" th:href="@{/admin/courses/new}">+ Новый курс</a>
+    </div>
+
+    <table class="table table-striped align-middle">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Цель</th>
+            <th>Опубликован</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${courses}">
+            <td th:text="${c.id}"></td>
+            <td th:text="${c.title}"></td>
+            <td th:text="${c.goal.name()}"></td>
+            <td>
+                <span th:if="${c.isPublished}" class="badge bg-success">да</span>
+                <span th:unless="${c.isPublished}" class="badge bg-secondary">нет</span>
+            </td>
+            <td>
+                <a class="btn btn-sm btn-outline-primary"
+                   th:href="@{/admin/courses/{id}/modules(id=${c.id})}">Модули</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

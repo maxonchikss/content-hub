@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head th:replace="~{fragments/layout :: head('Новый курс')}"></head>
+<body class="bg-light">
+<div th:replace="~{fragments/layout :: nav}"></div>
+
+<div class="container mt-5" style="max-width: 640px;">
+    <h1 class="mb-4">Новый курс</h1>
+
+    <form th:action="@{/admin/courses}" method="post" class="card p-4">
+        <div class="mb-3">
+            <label class="form-label">Название</label>
+            <input type="text" name="title" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Описание</label>
+            <textarea name="description" class="form-control" rows="3"></textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Цель</label>
+            <select name="goal" class="form-select">
+                <option th:each="g : ${goals}" th:value="${g}" th:text="${g.name()}"></option>
+            </select>
+        </div>
+        <button class="btn btn-primary">Создать</button>
+    </form>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

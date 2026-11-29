@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head th:replace="~{fragments/layout :: head('Профиль')}"></head>
+<body class="bg-light">
+<div th:replace="~{fragments/layout :: nav}"></div>
+
+<div class="container mt-5">
+    <h1 class="mb-4">Личный кабинет</h1>
+
+    <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">👤 Профиль</h5>
+                    <p class="mb-1"><strong>Имя:</strong> <span th:text="${user.displayName}"></span></p>
+                    <p class="mb-1"><strong>Email:</strong> <span th:text="${user.email}"></span></p>
+                    <p class="mb-0"><strong>Роль:</strong> <span th:text="${user.role.name()}"></span></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">🎫 Активная подписка</h5>
+
+                    <div th:if="${activeSubscription == null}" class="text-muted">
+                        <p>У вас нет активной подписки.</p>
+                        <a th:href="@{/plans}" class="btn btn-primary btn-sm">Выбрать тариф</a>
+                    </div>
+
+                    <div th:if="${activeSubscription != null}">
+                        <p class="mb-1">
+                            <strong th:text="${activeSubscription.plan.name}"></strong>
+                            <span class="badge bg-secondary"
+                                  th:text="'Уровень ' + ${activeSubscription.plan.tierLevel}"></span>
+                        </p>
+                        <p class="mb-1 text-muted">
+                            <span th:text="${#temporals.format(activeSubscription.startDate, 'dd.MM.yyyy')}"></span>
+                            —
+                            <span th:text="${#temporals.format(activeSubscription.endDate, 'dd.MM.yyyy')}"></span>
+                        </p>
+                        <p class="mb-0 text-muted">
+                            Осталось дней:
+                            <strong th:text="${T(java.time.temporal.ChronoUnit).DAYS.between(T(java.time.LocalDate).now(), activeSubscription.endDate)}"></strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mt-4" th:if="${isPremium}">
+        <div class="card-body">
+            <h5 class="card-title">🏆 Персональное ведение</h5>
+            <p class="text-muted">
+                Как тариф Premium, вы можете отправить заявку тренеру — специалист ответит в индивидуальном порядке.
+            </p>
+            <form th:action="@{/profile/consultation}" method="post">
+                <div class="mb-2">
+                    <textarea name="message" class="form-control" rows="3"
+                              placeholder="Опишите ваш вопрос или запрос по тренировкам и питанию..." required></textarea>
+                </div>
+                <button class="btn btn-success">Отправить заявку тренеру</button>
+            </form>
+        </div>
+    </div>
+
+    <h3 class="mt-5 mb-3">История подписок</h3>
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+            <tr>
+                <th>Тариф</th>
+                <th>Уровень</th>
+                <th>Начало</th>
+                <th>Окончание</th>
+                <th>Статус</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="s : ${history}">
+                <td th:text="${s.plan.name}"></td>
+                <td th:text="${s.plan.tierLevel}"></td>
+                <td th:text="${#temporals.format(s.startDate, 'dd.MM.yyyy')}"></td>
+                <td th:text="${#temporals.format(s.endDate, 'dd.MM.yyyy')}"></td>
+                <td>
+                    <span th:if="${s.status.name() == 'ACTIVE'}" class="badge bg-success">Активна</span>
+                    <span th:if="${s.status.name() == 'EXPIRED'}" class="badge bg-secondary">Истекла</span>
+                    <span th:if="${s.status.name() == 'CANCELLED'}" class="badge bg-danger">Отменена</span>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(history)}">
+                <td colspan="5" class="text-center text-muted">Подписок ещё не было</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3 class="mt-5 mb-3" th:if="${!#lists.isEmpty(consultations)}">Заявки на консультацию</h3>
+    <ul class="list-group" th:if="${!#lists.isEmpty(consultations)}">
+        <li th:each="c : ${consultations}" class="list-group-item">
+            <div class="d-flex justify-content-between">
+                <span th:text="${c.message}"></span>
+                <span class="badge bg-info" th:text="${c.status.name()}"></span>
+            </div>
+            <small class="text-muted"
+                   th:text="${#temporals.format(c.createdAt, 'dd.MM.yyyy HH:mm')}"></small>
+        </li>
+    </ul>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

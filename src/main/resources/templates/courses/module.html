@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head th:replace="~{fragments/layout :: head(${module.title})}"></head>
+<body class="bg-light">
+<div th:replace="~{fragments/layout :: nav}"></div>
+
+<div class="container mt-5">
+    <a th:href="@{/courses/{id}(id=${course.id})}" class="text-decoration-none">← К курсу</a>
+
+    <h1 class="mt-3" th:text="${module.title}">Модуль</h1>
+    <p class="lead text-muted" th:text="${module.description}">Описание</p>
+
+    <div class="card mt-4">
+        <div class="card-body">
+            <p>
+                <strong>Тип контента:</strong>
+                <span th:switch="${module.contentType.name()}">
+                    <span th:case="'VIDEO'">видео</span>
+                    <span th:case="'TEXT'">текст</span>
+                    <span th:case="'PDF'">PDF</span>
+                </span>
+            </p>
+
+            <div class="mt-3" th:if="${module.contentType.name() == 'VIDEO'}">
+                <p>Видеоурок доступен по ссылке:</p>
+                <a th:href="${module.contentUrl}" target="_blank" class="btn btn-primary">
+                    ▶ Смотреть видео
+                </a>
+            </div>
+
+            <div class="mt-3" th:if="${module.contentType.name() == 'TEXT'}">
+                <p>Текстовые материалы доступны по ссылке:</p>
+                <a th:href="${module.contentUrl}" target="_blank" class="btn btn-primary">
+                    📖 Открыть материал
+                </a>
+            </div>
+
+            <div class="mt-3" th:if="${module.contentType.name() == 'PDF'}">
+                <p>PDF-файл доступен для скачивания:</p>
+                <a th:href="${module.contentUrl}" target="_blank" class="btn btn-primary">
+                    📄 Скачать PDF
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>
